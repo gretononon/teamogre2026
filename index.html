@@ -628,15 +628,15 @@
             box-shadow: 0 8px 20px rgba(158, 27, 36, 0.5);
         }
 
-        .puzzle-grid-7x7 {
+        .puzzle-grid-5x5 {
             display: grid;
-            grid-template-columns: repeat(7, 40px);
-            grid-template-rows: repeat(7, 40px);
-            gap: 2px;
+            grid-template-columns: repeat(5, 54px);
+            grid-template-rows: repeat(5, 54px);
+            gap: 3px;
             justify-content: center;
             margin: 15px auto;
             background: var(--rojo-navidad);
-            padding: 6px;
+            padding: 7px;
             border-radius: 14px;
             border: 3px solid var(--dorado);
             width: fit-content;
@@ -644,21 +644,21 @@
         }
 
         .pieza-puzzle {
-            width: 40px;
-            height: 40px;
+            width: 54px;
+            height: 54px;
             background-color: #ffe5ec;
-            background-size: 280px 280px;
-            border-radius: 3px;
+            background-size: 270px 270px;
+            border-radius: 4px;
             cursor: pointer;
             box-sizing: border-box;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         .pieza-seleccionada {
-            outline: 2.5px solid var(--dorado);
-            transform: scale(1.1);
+            outline: 3px solid var(--dorado);
+            transform: scale(1.08);
             z-index: 5;
-            box-shadow: 0 0 12px rgba(255, 209, 102, 0.95);
+            box-shadow: 0 0 14px rgba(255, 209, 102, 0.95);
         }
 
         .mapa-luna-caja {
@@ -1192,10 +1192,10 @@
         <div class="seccion-emergencia">
             <h2>Ábrelo cuando... 💌</h2>
             <div class="grid-sobres">
-                <button class="sobre-rapido" onclick="abrirSobreRapido('extranes')">...me extrañes 🥺</button>
-                <button class="sobre-rapido" onclick="abrirSobreRapido('triste')">...tengas un mal día 🫂</button>
-                <button class="sobre-rapido" onclick="abrirSobreRapido('sonreir')">...quieras sonreír ✨</button>
-                <button class="sobre-rapido" onclick="abrirSobreRapido('enojar')">...te haya hecho enojar 💐</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('extranes')">...me extrañes</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('triste')">...tengas un mal día</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('sonreir')">...quieras sonreír</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('enojar')">...te haya hecho enojar</button>
             </div>
         </div>
     </div>
@@ -1290,9 +1290,9 @@
         let piezaSeleccionada = null;
         const fotoPuzzle = "foto_puzzle.jpg";
 
-        function iniciarPuzzle7x7() {
+        function iniciarPuzzle5x5() {
             piezaSeleccionada = null;
-            tableroPuzzle = Array.from({ length: 49 }, (_, i) => i);
+            tableroPuzzle = Array.from({ length: 25 }, (_, i) => i);
 
             for (let i = tableroPuzzle.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -1303,11 +1303,11 @@
                 [tableroPuzzle[0], tableroPuzzle[1]] = [tableroPuzzle[1], tableroPuzzle[0]];
             }
 
-            renderizarPuzzle7x7();
+            renderizarPuzzle5x5();
         }
 
-        function renderizarPuzzle7x7() {
-            const contenedor = document.getElementById("puzzle-7x7-box");
+        function renderizarPuzzle5x5() {
+            const contenedor = document.getElementById("puzzle-5x5-box");
             if (!contenedor) return;
 
             const resuelto = tableroPuzzle.every((val, idx) => val === idx);
@@ -1319,38 +1319,38 @@
                     </div>
                     <div class="cupon">
                         🎉 <b>¡Reto superado!</b> 🎉<br>
-                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Ya logré armar el rompecabezas de 7x7 🧩❤️')}">Avisarme que lo lograste 💌</a>
+                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Ya logré armar el rompecabezas de 5x5 🧩❤️')}">Avisarme que lo lograste 💌</a>
                     </div>
                 `;
                 lanzarCelebracion("❤️");
                 return;
             }
 
-            let html = `<div class="puzzle-grid-7x7">`;
-            for (let i = 0; i < 49; i++) {
+            let html = `<div class="puzzle-grid-5x5">`;
+            for (let i = 0; i < 25; i++) {
                 const pieza = tableroPuzzle[i];
-                const origFila = Math.floor(pieza / 7);
-                const origCol = pieza % 7;
-                const posX = -origCol * 40;
-                const posY = -origFila * 40;
+                const origFila = Math.floor(pieza / 5);
+                const origCol = pieza % 5;
+                const posX = -origCol * 54;
+                const posY = -origFila * 54;
                 const claseSel = piezaSeleccionada === i ? " pieza-seleccionada" : "";
                 html += `<div class="pieza-puzzle${claseSel}" style="background-image: url('${fotoPuzzle}'); background-position: ${posX}px ${posY}px;" onclick="tocarPiezaPuzzle(${i})"></div>`;
             }
-            html += `</div><button class="btn-reiniciar-flechas" onclick="iniciarPuzzle7x7()">↻ Mezclar de nuevo</button>`;
+            html += `</div><button class="btn-reiniciar-flechas" onclick="iniciarPuzzle5x5()">↻ Mezclar de nuevo</button>`;
             contenedor.innerHTML = html;
         }
 
         function tocarPiezaPuzzle(indice) {
             if (piezaSeleccionada === null) {
                 piezaSeleccionada = indice;
-                renderizarPuzzle7x7();
+                renderizarPuzzle5x5();
             } else if (piezaSeleccionada === indice) {
                 piezaSeleccionada = null;
-                renderizarPuzzle7x7();
+                renderizarPuzzle5x5();
             } else {
                 [tableroPuzzle[piezaSeleccionada], tableroPuzzle[indice]] = [tableroPuzzle[indice], tableroPuzzle[piezaSeleccionada]];
                 piezaSeleccionada = null;
-                renderizarPuzzle7x7();
+                renderizarPuzzle5x5();
             }
         }
 
@@ -1670,23 +1670,23 @@
 
         const sobresRapidos = {
             extranes: {
-                titulo: "Cuando me extrañes 🥺❤️",
-                carta: "Cierra los ojos un segundito y acuérdate de nuestro último abrazo. Yo también estoy pensando en ti ahorita mismo y contando las horas para volver a verte. Te amo con todo mi corazón.",
+                titulo: "Cuando nos extrañemos",
+                carta: "Mi niña hermosa, yo igual te extraño mucho, mandame un mensajito y hablamos, no sabes lo mucho que espero ya verte de nuevo!.",
                 extra: ""
             },
             triste: {
-                titulo: "Si tuviste un mal día 🫂",
-                carta: "Respira hondo, mi amor. Eres la mujer más fuerte y capaz que conozco, y pase lo que pase yo siempre voy a estar aquí para apoyarte y abrazarte hasta que se te pase.",
+                titulo: "Si tuviste un mal día",
+                carta: "Mi amorcito tu eres la mujer más fuerte y capaz que conozco, y pase lo que pase yo siempre voy a estar aquí para apoyarte en todo, recuerda que te amo muchoo.",
                 extra: ""
             },
             sonreir: {
-                titulo: "Para sacarte una sonrisa ✨",
-                carta: "Solo quería recordarte que tienes la sonrisa más bonita del mundo, unos ojazos increíbles y que eres mi persona favorita en todo el universo.",
+                titulo: "Para sacarte una sonrisaa",
+                carta: "Mi amorr, te quería recordar lo linda que eres, tienes la sonrisa más bonita del mundo, unos ojazos increíbles y sobretodo que eres mi persona favorita en todo el universo.",
                 extra: ""
             },
             enojar: {
-                titulo: "Si te hice enojar 💐🥺",
-                carta: "Perdóname si fui un tonto y te hice pasar un mal rato, mi amor. Nunca quiero verte enojada ni triste. Te amo más que a nada y siempre quiero arreglar las cosas contigo.",
+                titulo: "Si te hice enojar",
+                carta: "Perdóname mi amorcito si fui un peasant y te hice enojar. Nunca quiero verte enojada ni triste, de verdad una disculpa mi niña. Te amo más que a nada y siempre quiero arreglar las cosas contigo.",
                 extra: ""
             }
         };
@@ -1705,7 +1705,7 @@
         const regalos = {
             1: {
                 titulo: "1 de Diciembre 🎄",
-                carta: "Empieza diciembre y solo quería recordarte que mi época favorita del año es mucho más bonita desde que estás conmigo. Te amo muchísimo.",
+                carta: "Hola mi amorrrr, hoy empieza diciembreee, tu mess!!, te hice este calendario de adviento para ti con varias cositas y sorpresas que desbloquearas día con día, te amo muchísmooooo.",
                 extra: `
                     <div class="polaroid">
                         <img src="foto1.jpg" alt="Nosotros">
@@ -1720,9 +1720,9 @@
             },
             5: {
                 titulo: "5 de Diciembre 🧩",
-                carta: "Arma este rompecabezas de 7x7 tocando dos piezas para intercambiarlas y descubrir la foto:",
+                carta: "Arma este rompecabezas de 5x5 tocando dos piezas para intercambiarlas y descubrir la foto:",
                 iniciarPuzzle: true,
-                extra: `<div id="puzzle-7x7-box"></div>`
+                extra: `<div id="puzzle-5x5-box"></div>`
             },
             9: {
                 titulo: "🎂 ¡FELIZ CUMPLEAÑOS GRETA! 🎂",
@@ -1996,7 +1996,7 @@
 
             caja.onclick = function() {
                 if (!desbloqueado) {
-                    alert("¡Aún no es " + dia + " de diciembre! No hagas trampa curiosa ❤️");
+                    alert("¡Aún no es " + dia + " de diciembre! Se paciente mi amorcito jajaj");
                     return;
                 }
                 abrirDia(dia);
@@ -2030,7 +2030,7 @@
             document.getElementById("modal").style.display = "flex";
 
             if (datos.iniciarFlechas) iniciarJuegoFlechas();
-            if (datos.iniciarPuzzle) iniciarPuzzle7x7();
+            if (datos.iniciarPuzzle) iniciarPuzzle5x5();
             if (datos.iniciarFirma) iniciarFirmaContrato();
 
             const video = document.querySelector(".video-regalo");
