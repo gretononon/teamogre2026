@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un regalo para Greta 🎁❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Georgia&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo-navidad: #9e1b24;
+            --rojo-oscuro: #4a070c;
+            --dorado: #ffd166;
+            --dorado-fuerte: #f4a261;
+            --crema: #fffdf7;
+            --rosa-suave: #ffb8d2;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #8a151b 0%, #3d060a 100%);
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            margin: 0;
+            padding: 0 15px 120px 15px;
+            color: var(--crema);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .arbol-fondo {
+            position: fixed;
+            bottom: 0;
+            right: -40px;
+            width: 580px;
+            height: 820px;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(2.5px);
+            opacity: 0.65;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .estrella-arbol {
+            font-size: 76px;
+            color: #ffd166;
+            text-shadow: 0 0 35px #ffd166, 0 0 70px #ffbe0b;
+            margin-bottom: -28px;
+            z-index: 6;
+            animation: brillarEstrella 2s infinite alternate;
+        }
+
+        @keyframes brillarEstrella {
+            from { transform: scale(0.95) rotate(-4deg); opacity: 0.85; }
+            to { transform: scale(1.08) rotate(4deg); opacity: 1; }
+        }
+
+        .copa-1, .copa-2, .copa-3, .copa-4, .copa-5 {
+            width: 0;
+            height: 0;
+            border-left: solid transparent;
+            border-right: solid transparent;
+            border-bottom: solid #1b4332;
+            position: relative;
+            filter: drop-shadow(0 14px 16px rgba(0,0,0,0.5));
+        }
+
+        .copa-1 { border-left-width: 95px; border-right-width: 95px; border-bottom-width: 135px; z-index: 5; }
+        .copa-2 { border-left-width: 140px; border-right-width: 140px; border-bottom-width: 165px; margin-top: -65px; border-bottom-color: #163a2b; z-index: 4; }
+        .copa-3 { border-left-width: 185px; border-right-width: 185px; border-bottom-width: 195px; margin-top: -75px; border-bottom-color: #123124; z-index: 3; }
+        .copa-4 { border-left-width: 230px; border-right-width: 230px; border-bottom-width: 225px; margin-top: -85px; border-bottom-color: #0e281d; z-index: 2; }
+        .copa-5 { border-left-width: 275px; border-right-width: 275px; border-bottom-width: 255px; margin-top: -95px; border-bottom-color: #091f16; z-index: 1; }
+
+        .tronco-arbol {
+            width: 82px;
+            height: 95px;
+            background: linear-gradient(90deg, #2e190b, #5c361c, #2e190b);
+            border-radius: 0 0 12px 12px;
+            z-index: 0;
+        }
+
+        .esfera {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            box-shadow: 0 0 16px currentColor, inset -4px -4px 6px rgba(0,0,0,0.4);
+        }
+
+        .esfera::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 5px;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+        }
+
+        .guirnalda {
+            position: absolute;
+            height: 16px;
+            border-bottom: 5px dashed rgba(255, 209, 102, 0.85);
+            border-radius: 50%;
+            transform: rotate(-7deg);
+            filter: drop-shadow(0 0 6px #ffd166);
+        }
+
+        .luz-arbol {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff3b0;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ffd166, 0 0 20px #ffbe0b;
+            animation: destelloLuz 1.2s infinite alternate;
+        }
+
+        @keyframes destelloLuz {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+        .muneco-fondo {
+            position: fixed;
+            bottom: 0;
+            left: -30px;
+            width: 420px;
+            height: 620px;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(2.5px);
+            opacity: 0.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .sombrero-pompon { width: 26px; height: 26px; background: #ffd166; border-radius: 50%; margin-bottom: -10px; z-index: 5; box-shadow: 0 0 10px rgba(255,209,102,0.5); }
+        .sombrero-copa { width: 105px; height: 82px; background: linear-gradient(90deg, #111111, #2b2b2b, #111111); border-radius: 12px 12px 0 0; position: relative; z-index: 4; transform: rotate(-5deg); }
+        .sombrero-cinta { position: absolute; bottom: 0; width: 100%; height: 18px; background: linear-gradient(90deg, #9e1b24, #e63946, #9e1b24); }
+        .sombrero-hebilla { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 24px; height: 22px; border: 4px solid #ffd166; border-radius: 4px; }
+        .sombrero-ala { width: 165px; height: 20px; background: linear-gradient(90deg, #111111, #2b2b2b, #111111); border-radius: 14px; margin-bottom: -12px; z-index: 4; transform: rotate(-5deg); box-shadow: 0 6px 12px rgba(0,0,0,0.5); }
+        .cabeza-muneco { width: 138px; height: 132px; background: radial-gradient(circle at 35% 30%, #ffffff, #dce3ea 70%, #b8c6d4); border-radius: 50%; position: relative; z-index: 3; box-shadow: 0 12px 25px rgba(0,0,0,0.4); }
+        .ojo-muneco { position: absolute; top: 44px; width: 16px; height: 16px; background: #1a1a1a; border-radius: 50%; box-shadow: inset 3px 3px 3px rgba(255,255,255,0.6); }
+        .mejilla-muneco { position: absolute; top: 64px; width: 24px; height: 14px; background: rgba(255, 117, 143, 0.55); border-radius: 50%; filter: blur(2px); }
+        .nariz-zanahoria { position: absolute; top: 58px; left: 72px; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 52px solid #f77f00; transform: rotate(7deg); filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3)); }
+        .sonrisa-carbon { position: absolute; width: 8px; height: 8px; background: #1a1a1a; border-radius: 50%; }
+        .bufanda-muneco { width: 152px; height: 34px; background: repeating-linear-gradient(45deg, #c1121f, #c1121f 12px, #ffd166 12px, #ffd166 24px); border-radius: 18px; margin-top: -14px; z-index: 4; position: relative; box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+        .bufanda-cola { position: absolute; top: 18px; right: 22px; width: 34px; height: 105px; background: repeating-linear-gradient(45deg, #c1121f, #c1121f 12px, #ffd166 12px, #ffd166 24px); border-radius: 8px; transform: rotate(-12deg); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+        .torax-muneco { width: 198px; height: 185px; background: radial-gradient(circle at 35% 30%, #ffffff, #d3dce6 70%, #aebece); border-radius: 50%; margin-top: -16px; z-index: 2; position: relative; box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+        .boton-carbon { position: absolute; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; background: #1a1a1a; border-radius: 50%; box-shadow: inset 3px 3px 4px rgba(255,255,255,0.4), 0 3px 6px rgba(0,0,0,0.4); }
+        .brazo-izq, .brazo-der { position: absolute; top: 45px; width: 125px; height: 10px; background: linear-gradient(180deg, #5c361c, #2e190b); border-radius: 6px; }
+        .brazo-izq { left: -105px; transform: rotate(24deg); }
+        .brazo-izq::before, .brazo-izq::after { content: ""; position: absolute; left: 8px; width: 28px; height: 6px; background: #3b2110; border-radius: 4px; }
+        .brazo-izq::before { top: -10px; transform: rotate(35deg); }
+        .brazo-izq::after { top: 10px; transform: rotate(-35deg); }
+        .brazo-der { right: -105px; transform: rotate(-24deg); }
+        .brazo-der::before, .brazo-der::after { content: ""; position: absolute; right: 8px; width: 28px; height: 6px; background: #3b2110; border-radius: 4px; }
+        .brazo-der::before { top: -10px; transform: rotate(-35deg); }
+        .brazo-der::after { top: 10px; transform: rotate(35deg); }
+        .base-muneco { width: 265px; height: 235px; background: radial-gradient(circle at 35% 30%, #ffffff, #c8d3df 70%, #9fb2c6); border-radius: 50%; margin-top: -35px; z-index: 1; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+
+        #pantalla-regalo {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: radial-gradient(circle at center, #a4133c 0%, #590d22 55%, #2b0510 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        .texto-intro {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #fff0f3;
+            margin-bottom: 65px;
+            text-shadow: 0 4px 20px rgba(255, 77, 109, 0.8);
+            padding: 0 20px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .instruccion-moño {
+            font-family: 'Georgia', serif;
+            font-size: 19px;
+            color: #ffccd5;
+            margin-top: 60px;
+            animation: latido 1.5s infinite;
+            transition: opacity 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .caja-contenedor { position: relative; width: 300px; height: 275px; cursor: pointer; perspective: 1000px; }
+        .destello-interior { position: absolute; top: 50px; left: 50%; transform: translateX(-50%) scale(0); width: 210px; height: 210px; background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,209,102,0.6) 45%, rgba(255,209,102,0) 75%); border-radius: 50%; z-index: 2; pointer-events: none; transition: transform 0.7s ease, opacity 0.7s ease; }
+        .caja-cuerpo { position: absolute; bottom: 0; left: 25px; width: 250px; height: 195px; background: linear-gradient(135deg, #ff4d6d, #c9184a 60%, #800f2f); border-radius: 0 0 22px 22px; box-shadow: 0 30px 60px rgba(0,0,0,0.75), inset 0 0 25px rgba(255,255,255,0.2); overflow: hidden; z-index: 2; transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease; }
+        .liston-cuerpo-izq, .liston-cuerpo-der { position: absolute; top: 0; width: 22px; height: 100%; background: linear-gradient(90deg, #ffbe0b, #ffd166); transition: transform 0.65s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.5s ease; }
+        .liston-cuerpo-izq { left: calc(50% - 22px); transform-origin: top left; }
+        .liston-cuerpo-der { left: 50%; background: linear-gradient(90deg, #ffd166, #ffbe0b); transform-origin: top right; }
+        .liston-horizontal { position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; height: 34px; background: linear-gradient(180deg, #ffbe0b, #fff3b0, #ffbe0b); transition: transform 0.6s ease, opacity 0.4s ease; }
+        .caja-tapa { position: absolute; top: 32px; left: 12px; width: 276px; height: 56px; background: linear-gradient(135deg, #ff758f, #d90429); border-radius: 14px; box-shadow: 0 12px 25px rgba(0,0,0,0.5); z-index: 4; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease; }
+        .caja-tapa::before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 44px; height: 100%; background: linear-gradient(90deg, #ffbe0b, #fff3b0, #ffbe0b); }
+        .moño { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 160px; height: 75px; z-index: 5; }
+        .moño-izq, .moño-der { position: absolute; top: 10px; width: 64px; height: 46px; border: 11px solid #ffd166; border-radius: 50% 50% 0 50%; background: rgba(255, 243, 176, 0.35); box-shadow: 0 6px 15px rgba(0,0,0,0.4); transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.6s ease; }
+        .moño-izq { left: 10px; transform: rotate(-15deg); }
+        .moño-der { right: 10px; border-radius: 50% 50% 50% 0; transform: rotate(15deg); }
+        .cola-izq, .cola-der { position: absolute; top: 44px; width: 20px; height: 48px; background: linear-gradient(180deg, #fff3b0, #ffbe0b); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); transition: transform 0.75s ease, opacity 0.5s ease; }
+        .cola-izq { left: 52px; transform: rotate(22deg); }
+        .cola-der { right: 52px; transform: rotate(-22deg); }
+        .moño-centro { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; background: radial-gradient(circle, #fff3b0, #ffbe0b); border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: transform 0.4s ease, opacity 0.4s ease; }
+        .caja-contenedor:hover .moño { animation: sacudidaSuave 0.5s ease infinite alternate; }
+        @keyframes sacudidaSuave { from { transform: translateX(-50%) rotate(-3deg) scale(1.05); } to { transform: translateX(-50%) rotate(3deg) scale(1.08); } }
+        .temblor { animation: temblarCaja 0.45s ease-in-out; }
+        @keyframes temblarCaja { 0%, 100% { transform: rotate(0deg) scale(1); } 20% { transform: rotate(-5deg) scale(1.04); } 40% { transform: rotate(5deg) scale(1.06); } 60% { transform: rotate(-4deg) scale(1.06); } 80% { transform: rotate(4deg) scale(1.04); } }
+        .desatar-moño .moño-izq { transform: translate(-95px, -25px) rotate(-100deg) scale(0.6); opacity: 0; }
+        .desatar-moño .moño-der { transform: translate(95px, -25px) rotate(100deg) scale(0.6); opacity: 0; }
+        .desatar-moño .cola-izq { transform: translate(-80px, 65px) rotate(70deg); opacity: 0; }
+        .desatar-moño .cola-der { transform: translate(80px, 65px) rotate(-70deg); opacity: 0; }
+        .desatar-moño .moño-centro { transform: translateX(-50%) scale(0); opacity: 0; }
+        .desatar-moño .liston-cuerpo-izq { transform: translateX(-105px) rotate(-22deg); opacity: 0; }
+        .desatar-moño .liston-cuerpo-der { transform: translateX(105px) rotate(22deg); opacity: 0; }
+        .desatar-moño .liston-horizontal { transform: translateY(-50%) scaleX(1.5); opacity: 0; }
+        .abrir-caja .destello-interior { transform: translateX(-50%) scale(2.8); opacity: 1; }
+        .abrir-caja .caja-tapa { transform: translate(-55px, -240px) rotate(-28deg) scale(0.85); opacity: 0; }
+        .abrir-caja .caja-cuerpo { transform: translateY(130px) scale(0.9); opacity: 0; }
+        .particula-explosion { position: fixed; pointer-events: none; z-index: 105; font-size: 24px; transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.1s ease; }
+
+        #contenido-principal {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .luces {
+            display: flex;
+            justify-content: space-around;
+            padding: 0;
+            margin: 0 0 20px 0;
+            list-style: none;
+            overflow: hidden;
+        }
+        .luces li {
+            width: 14px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffbe0b;
+            box-shadow: 0 5px 20px #ffbe0b;
+            animation: parpadeo 1.5s infinite alternate;
+        }
+        .luces li:nth-child(2n) { background: #ff006e; box-shadow: 0 5px 20px #ff006e; animation-delay: 0.5s; }
+        .luces li:nth-child(3n) { background: #38b000; box-shadow: 0 5px 20px #38b000; animation-delay: 1s; }
+        .luces li:nth-child(4n) { background: #00bbf9; box-shadow: 0 5px 20px #00bbf9; animation-delay: 0.2s; }
+
+        @keyframes parpadeo {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 58px;
+            color: var(--dorado);
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            margin: 10px 0 5px 0;
+        }
+
+        .subtitulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: var(--rosa-suave);
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .caja-contador {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            border: 2px solid rgba(255, 209, 102, 0.5);
+            border-radius: 20px;
+            max-width: 520px;
+            margin: 0 auto 30px auto;
+            padding: 12px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        #titulo-contador {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: var(--dorado);
+            margin: 0 0 4px 0;
+        }
+
+        #reloj-contador {
+            font-family: 'Georgia', serif;
+            font-size: 17px;
+            color: var(--crema);
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .calendario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 18px;
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        .dia {
+            background: linear-gradient(145deg, #fffdf7, #f7e6ea);
+            color: var(--rojo-navidad);
+            border: 3px solid var(--dorado);
+            border-radius: 22px;
+            padding: 20px 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dia:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 209, 102, 0.4);
+        }
+
+        .numero-dia {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 36px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .icono-dia {
+            font-size: 24px;
+            margin-top: 6px;
+        }
+
+        .dia.bloqueado {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(4px);
+            border: 2px dashed rgba(255, 209, 102, 0.4);
+            color: rgba(255, 255, 255, 0.75);
+            cursor: not-allowed;
+        }
+        .dia.bloqueado:hover {
+            transform: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .dia.cumple {
+            background: linear-gradient(135deg, #ffd166, #f4a261);
+            color: #4a1c00;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 25px rgba(255, 209, 102, 0.8);
+            animation: pulsoDorado 2s infinite;
+        }
+
+        @keyframes pulsoDorado {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .dia.aniversario {
+            background: linear-gradient(135deg, #ff758f, #c9184a);
+            color: white;
+            border: 3px solid var(--rosa-suave);
+        }
+
+        .dia.navidad {
+            background: linear-gradient(135deg, #2b9348, #007f5f);
+            color: var(--dorado);
+            border: 3px solid var(--dorado);
+        }
+
+        .seccion-emergencia {
+            max-width: 850px;
+            margin: 45px auto 0 auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(255, 209, 102, 0.35);
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+        }
+
+        .seccion-emergencia h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: var(--dorado);
+            margin: 0 0 15px 0;
+        }
+
+        .grid-sobres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .sobre-rapido {
+            background: linear-gradient(135deg, #fffdf7, #ffe5ec);
+            color: var(--rojo-navidad);
+            border: 2px solid var(--dorado);
+            border-radius: 16px;
+            padding: 12px 20px;
+            font-family: 'Georgia', serif;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .sobre-rapido:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 10px 20px rgba(255, 209, 102, 0.35);
+        }
+
+        #modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 25;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        .contenido-carta {
+            background: var(--crema);
+            color: #333;
+            border: 4px solid var(--dorado);
+            border-radius: 25px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 26px 18px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            animation: abrirModal 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes abrirModal {
+            from { transform: scale(0.6) translateY(30px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 12px; right: 18px;
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--rojo-navidad);
+            font-weight: bold;
+        }
+
+        #titulo-dia {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 38px;
+            color: var(--rojo-navidad);
+            margin: 0 0 12px 0;
+        }
+
+        #texto-carta {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            line-height: 1.45;
+            color: #2b2b2b;
+            margin-bottom: 14px;
+            min-height: 38px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            display: inline-block;
+            margin-top: 12px;
+            transform: rotate(-2deg);
+            max-width: 85%;
+        }
+        .polaroid img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+        .polaroid span {
+            display: block;
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            color: var(--rojo-navidad);
+            margin-top: 8px;
+        }
+
+        .carrusel-grande {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            margin: 14px auto 0 auto;
+            background: linear-gradient(145deg, #ffffff, #fff5f7);
+            padding: 14px 14px 22px 14px;
+            border-radius: 18px;
+            border: 3px solid var(--dorado);
+            box-shadow: 0 14px 32px rgba(158, 27, 36, 0.25), 0 4px 10px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+
+        .carrusel-grande img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            border: 2px solid #ffe5ec;
+            transition: opacity 0.3s ease;
+        }
+
+        .carrusel-pie {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding: 0 6px;
+        }
+
+        .carrusel-pie span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            color: var(--rojo-navidad);
+            font-weight: bold;
+        }
+
+        .carrusel-contador-badge {
+            background: var(--rojo-navidad);
+            color: var(--dorado);
+            font-family: 'Georgia', serif;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--dorado);
+        }
+
+        .btn-carrusel {
+            position: absolute;
+            top: 44%;
+            transform: translateY(-50%);
+            background: rgba(158, 27, 36, 0.92);
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-carrusel:hover { transform: translateY(-50%) scale(1.1); }
+        .btn-carrusel.izq { left: 6px; }
+        .btn-carrusel.der { right: 6px; }
+
+        .video-regalo {
+            width: 100%;
+            max-height: 340px;
+            border-radius: 15px;
+            margin-top: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            background: black;
+        }
+
+        .cupon {
+            background: linear-gradient(135deg, #fff8c7, #ffecb3);
+            border: 2px dashed #d49b00;
+            padding: 15px;
+            border-radius: 15px;
+            font-family: 'Georgia', serif;
+            font-size: 17px;
+            color: #6b4c00;
+            margin-top: 15px;
+        }
+
+        .btn-canjear {
+            display: inline-block;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #9e1b24, #660708);
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 10px 22px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(158, 27, 36, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-canjear:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 20px rgba(158, 27, 36, 0.5);
+        }
+
+        .puzzle-grid-7x7 {
+            display: grid;
+            grid-template-columns: repeat(7, 40px);
+            grid-template-rows: repeat(7, 40px);
+            gap: 2px;
+            justify-content: center;
+            margin: 15px auto;
+            background: var(--rojo-navidad);
+            padding: 6px;
+            border-radius: 14px;
+            border: 3px solid var(--dorado);
+            width: fit-content;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .pieza-puzzle {
+            width: 40px;
+            height: 40px;
+            background-color: #ffe5ec;
+            background-size: 280px 280px;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: rgba(158, 27, 36, 0.45);
+            font-weight: bold;
+        }
+
+        .pieza-vacia {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 253, 247, 0.25);
+            border-radius: 3px;
+        }
+
+        .mapa-luna-caja {
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+            border: 3px solid var(--dorado);
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin-top: 15px;
+            color: var(--crema);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+        }
+
+        .mapa-luna-caja img {
+            width: 210px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 209, 102, 0.7);
+            box-shadow: 0 0 30px rgba(255, 209, 102, 0.35);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mapa-luna-titulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: var(--dorado);
+            margin-top: 12px;
+        }
+
+        .mapa-luna-sub {
+            font-family: 'Georgia', serif;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .contrato-hoja {
+            background: #fffdf5;
+            border: 2px solid #d4a373;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 15px;
+            text-align: left;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            color: #3d2c1e;
+            box-shadow: inset 0 0 15px rgba(212, 163, 115, 0.25);
+        }
+
+        .contrato-hoja h3 {
+            text-align: center;
+            color: var(--rojo-navidad);
+            margin-top: 0;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 26px;
+        }
+
+        .contrato-hoja ul {
+            padding-left: 18px;
+            line-height: 1.6;
+        }
+
+        #canvas-firma {
+            border: 2px dashed var(--rojo-navidad);
+            background: white;
+            border-radius: 10px;
+            display: block;
+            margin: 10px auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .ruleta-caja {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ruleta-puntero {
+            font-size: 28px;
+            color: var(--rojo-navidad);
+            margin-bottom: -12px;
+            z-index: 4;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .ruleta-disco {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 6px solid var(--dorado);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+            background: conic-gradient(
+                #9e1b24 0deg 60deg,
+                #f4a261 60deg 120deg,
+                #c9184a 120deg 180deg,
+                #e07a5f 180deg 240deg,
+                #800f2f 240deg 300deg,
+                #d49b00 300deg 360deg
+            );
+            position: relative;
+            transition: transform 3.6s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .ruleta-etiqueta {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 112px;
+            transform-origin: 0% 50%;
+            text-align: right;
+            padding-right: 12px;
+            box-sizing: border-box;
+            color: #fffdf7;
+            font-family: 'Georgia', serif;
+            font-size: 12px;
+            font-weight: bold;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+            pointer-events: none;
+        }
+
+        .ruleta-centro {
+            width: 48px;
+            height: 48px;
+            background: var(--crema);
+            border-radius: 50%;
+            border: 3px solid var(--dorado);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+            z-index: 3;
+        }
+
+        .btn-girar {
+            background: var(--rojo-navidad);
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            border-radius: 20px;
+            padding: 10px 24px;
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .svg-flechas-contenedor {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 12px;
+            margin: 12px auto;
+            max-width: 440px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .grupo-flecha {
+            cursor: pointer;
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.42s ease-in, opacity 0.38s ease;
+        }
+
+        .flecha-bloqueada {
+            animation: sacudidaError 0.35s ease;
+        }
+
+        .flecha-bloqueada path, .flecha-bloqueada polygon, .flecha-bloqueada polyline {
+            stroke: #dc2626 !important;
+            fill: #dc2626 !important;
+        }
+
+        @keyframes sacudidaError {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-6px, 0); }
+            50% { transform: translate(6px, 0); }
+            75% { transform: translate(-4px, 0); }
+        }
+
+        .btn-reiniciar-flechas {
+            background: transparent;
+            border: 1px solid #94a3b8;
+            color: #475569;
+            border-radius: 14px;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .caja-quiz {
+            background: #fff5f8;
+            border: 2px solid #ffb8d2;
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 15px;
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+        }
+
+        .opcion-quiz {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 2px solid var(--rojo-navidad);
+            color: var(--rojo-navidad);
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .opcion-quiz:hover {
+            background: var(--rojo-navidad);
+            color: white;
+        }
+
+        .aviso-quiz {
+            color: var(--rojo-navidad);
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 12px;
+            background: #ffe5ec;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .copo {
+            position: fixed;
+            top: -10px;
+            color: white;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        #cortina-especial {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .proximo-regalo-widget {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            background: rgba(35, 5, 8, 0.88);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--dorado);
+            border-radius: 22px;
+            padding: 8px 16px;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            z-index: 20;
+        }
+
+        .proximo-etiqueta {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--dorado);
+            display: block;
+        }
+
+        #countdown-siguiente {
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--crema);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .radio-minimalista {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(35, 5, 8, 0.88);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--dorado);
+            border-radius: 40px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            z-index: 20;
+        }
+
+        .radio-info {
+            text-align: left;
+            max-width: 115px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .radio-etiqueta {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--dorado);
+            display: block;
+        }
+
+        #nombre-cancion {
+            font-family: 'Georgia', serif;
+            font-size: 13px;
+            color: var(--crema);
+            display: block;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        .btn-radio {
+            background: transparent;
+            border: none;
+            color: var(--dorado);
+            font-size: 17px;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-radio:hover {
+            transform: scale(1.2);
+            color: white;
+        }
+
+        .btn-play-animado {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--rojo-navidad);
+            border: 2px solid var(--dorado);
+            color: var(--dorado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+        }
+
+        .btn-play-animado:active {
+            transform: scale(0.85);
+        }
+
+        .ecualizador {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+
+        .ecualizador span {
+            width: 3px;
+            background: var(--dorado);
+            border-radius: 2px;
+            animation: barraMusica 0.6s ease-in-out infinite alternate;
+        }
+
+        .ecualizador span:nth-child(2) { animation-delay: 0.2s; }
+        .ecualizador span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes barraMusica {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="muneco-fondo">
+        <div class="sombrero-pompon"></div>
+        <div class="sombrero-copa">
+            <div class="sombrero-cinta">
+                <div class="sombrero-hebilla"></div>
+            </div>
+        </div>
+        <div class="sombrero-ala"></div>
+        <div class="cabeza-muneco">
+            <div class="ojo-muneco" style="left: 42px;"></div>
+            <div class="ojo-muneco" style="right: 42px;"></div>
+            <div class="mejilla-muneco" style="left: 26px;"></div>
+            <div class="mejilla-muneco" style="right: 26px;"></div>
+            <div class="nariz-zanahoria"></div>
+            <div class="sonrisa-carbon" style="top: 84px; left: 46px;"></div>
+            <div class="sonrisa-carbon" style="top: 91px; left: 58px;"></div>
+            <div class="sonrisa-carbon" style="top: 93px; left: 72px;"></div>
+            <div class="sonrisa-carbon" style="top: 90px; left: 86px;"></div>
+            <div class="sonrisa-carbon" style="top: 82px; left: 98px;"></div>
+        </div>
+        <div class="bufanda-muneco">
+            <div class="bufanda-cola"></div>
+        </div>
+        <div class="torax-muneco">
+            <div class="brazo-izq"></div>
+            <div class="brazo-der"></div>
+            <div class="boton-carbon" style="top: 42px;"></div>
+            <div class="boton-carbon" style="top: 85px;"></div>
+            <div class="boton-carbon" style="top: 128px;"></div>
+        </div>
+        <div class="base-muneco"></div>
+    </div>
+
+    <div class="arbol-fondo">
+        <div class="estrella-arbol">⭐</div>
+        <div class="copa-1">
+            <div class="luz-arbol" style="top: 45px; left: -12px;"></div>
+            <div class="luz-arbol" style="top: 75px; left: 22px; animation-delay: 0.4s;"></div>
+            <div class="esfera" style="top: 62px; left: -24px; background: #ff006e; color: #ff006e;"></div>
+            <div class="esfera" style="top: 95px; left: 18px; background: #ffd166; color: #ffd166;"></div>
+        </div>
+        <div class="copa-2">
+            <div class="guirnalda" style="top: 85px; left: -75px; width: 150px;"></div>
+            <div class="luz-arbol" style="top: 55px; left: 15px; animation-delay: 0.2s;"></div>
+            <div class="luz-arbol" style="top: 110px; left: -35px; animation-delay: 0.7s;"></div>
+            <div class="esfera" style="top: 75px; left: -55px; background: #00bbf9; color: #00bbf9;"></div>
+            <div class="esfera" style="top: 115px; left: 40px; background: #ff006e; color: #ff006e;"></div>
+            <div class="esfera" style="top: 130px; left: -18px; background: #ffd166; color: #ffd166;"></div>
+        </div>
+        <div class="copa-3">
+            <div class="guirnalda" style="top: 105px; left: -110px; width: 220px;"></div>
+            <div class="luz-arbol" style="top: 70px; left: -25px; animation-delay: 0.5s;"></div>
+            <div class="luz-arbol" style="top: 140px; left: 45px; animation-delay: 0.9s;"></div>
+            <div class="esfera" style="top: 90px; left: -75px; background: #ffd166; color: #ffd166;"></div>
+            <div class="esfera" style="top: 145px; left: 68px; background: #00bbf9; color: #00bbf9;"></div>
+            <div class="esfera" style="top: 160px; left: -38px; background: #ff006e; color: #ff006e;"></div>
+            <div class="esfera" style="top: 115px; left: 18px; background: #ffffff; color: #ffffff;"></div>
+        </div>
+        <div class="copa-4">
+            <div class="guirnalda" style="top: 125px; left: -145px; width: 290px;"></div>
+            <div class="luz-arbol" style="top: 85px; left: 30px; animation-delay: 0.3s;"></div>
+            <div class="luz-arbol" style="top: 165px; left: -65px; animation-delay: 0.8s;"></div>
+            <div class="esfera" style="top: 105px; left: -105px; background: #ff006e; color: #ff006e;"></div>
+            <div class="esfera" style="top: 170px; left: 95px; background: #ffd166; color: #ffd166;"></div>
+            <div class="esfera" style="top: 185px; left: -55px; background: #00bbf9; color: #00bbf9;"></div>
+            <div class="esfera" style="top: 145px; left: 30px; background: #ffffff; color: #ffffff;"></div>
+            <div class="esfera" style="top: 195px; left: 12px; background: #ff006e; color: #ff006e;"></div>
+        </div>
+        <div class="copa-5">
+            <div class="guirnalda" style="top: 145px; left: -180px; width: 360px;"></div>
+            <div class="luz-arbol" style="top: 100px; left: -45px; animation-delay: 0.6s;"></div>
+            <div class="luz-arbol" style="top: 195px; left: 75px; animation-delay: 1s;"></div>
+            <div class="esfera" style="top: 125px; left: -135px; background: #ffd166; color: #ffd166;"></div>
+            <div class="esfera" style="top: 200px; left: 125px; background: #ff006e; color: #ff006e;"></div>
+            <div class="esfera" style="top: 215px; left: -75px; background: #ffffff; color: #ffffff;"></div>
+            <div class="esfera" style="top: 165px; left: 45px; background: #00bbf9; color: #00bbf9;"></div>
+            <div class="esfera" style="top: 225px; left: -10px; background: #ffd166; color: #ffd166;"></div>
+        </div>
+        <div class="tronco-arbol"></div>
+    </div>
+
+    <div id="pantalla-regalo">
+        <div class="texto-intro" id="texto-intro">Gre, te tengo un detallito</div>
+        
+        <div class="caja-contenedor" id="caja-regalo" onclick="abrirRegalo()">
+            <div class="destello-interior"></div>
+            <div class="moño">
+                <div class="cola-izq"></div>
+                <div class="cola-der"></div>
+                <div class="moño-izq"></div>
+                <div class="moño-der"></div>
+                <div class="moño-centro"></div>
+            </div>
+            <div class="caja-tapa"></div>
+            <div class="caja-cuerpo">
+                <div class="liston-horizontal"></div>
+                <div class="liston-cuerpo-izq"></div>
+                <div class="liston-cuerpo-der"></div>
+            </div>
+        </div>
+
+        <div class="instruccion-moño" id="instruccion-moño">Dale click</div>
+    </div>
+
+    <div id="contenido-principal">
+        <ul class="luces">
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+
+        <audio id="musica"></audio>
+
+        <div class="proximo-regalo-widget">
+            <span class="proximo-etiqueta">⏳ Próximo regalo en:</span>
+            <span id="countdown-siguiente">--:--:--</span>
+        </div>
+
+        <div class="radio-minimalista">
+            <button class="btn-radio" onclick="cancionAnterior()">⏮</button>
+            <button class="btn-play-animado" id="btn-play-pause" onclick="toggleMusica()">▶</button>
+            <button class="btn-radio" onclick="siguienteCancion()">⏭</button>
+            <div class="radio-info">
+                <span class="radio-etiqueta">📻 Radio Gre</span>
+                <span id="nombre-cancion">Canción 1</span>
+            </div>
+        </div>
+
+        <div id="cortina-especial"></div>
+
+        <h1>Feliz Navidad mi niña hermosa ❤️</h1>
+        <p class="subtitulo">Una sorpresita por cada día...</p>
+
+        <div class="caja-contador">
+            <p id="titulo-contador"></p>
+            <p id="reloj-contador"></p>
+        </div>
+
+        <div class="calendario" id="grid-calendario"></div>
+
+        <div class="seccion-emergencia">
+            <h2>Ábrelo cuando... 💌</h2>
+            <div class="grid-sobres">
+                <button class="sobre-rapido" onclick="abrirSobreRapido('extranes')">...me extrañes 🥺</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('triste')">...tengas un mal día 🫂</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('sonreir')">...quieras sonreír ✨</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('enojar')">...te haya hecho enojar 💐</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal">
+        <div class="contenido-carta">
+            <span class="cerrar" onclick="cerrarModal()">✕</span>
+            <h2 id="titulo-dia"></h2>
+            <p id="texto-carta"></p>
+            <div id="extra-regalo"></div>
+        </div>
+    </div>
+
+    <script>
+        const MODO_PRUEBA = false;
+        const TELEFONO_WHATSAPP = "5210000000000";
+        let regaloAbierto = false;
+        let intervaloMaquina = null;
+
+        const playlist = [
+            { titulo: "Canción 1", archivo: "Matthew_Ifield_-_I_Think_They_Call_This_Love_-_Cover_(mp3.pm).mp3" },
+            { titulo: "Canción 2", archivo: "cancion2.mp3" },
+            { titulo: "Canción 3", archivo: "cancion3.mp3" }
+        ];
+        let indiceCancion = 0;
+
+        const musica = document.getElementById("musica");
+        const nombreCancionEl = document.getElementById("nombre-cancion");
+        const btnPlayPause = document.getElementById("btn-play-pause");
+
+        function actualizarIconoBotonMusica() {
+            if (!musica.paused) {
+                btnPlayPause.innerHTML = `<div class="ecualizador"><span></span><span></span><span></span></div>`;
+            } else {
+                btnPlayPause.innerHTML = `▶`;
+            }
+        }
+
+        musica.onplay = actualizarIconoBotonMusica;
+        musica.onpause = actualizarIconoBotonMusica;
+
+        function cargarCancion(indice) {
+            musica.src = playlist[indice].archivo;
+            nombreCancionEl.innerText = playlist[indice].titulo;
+        }
+        cargarCancion(indiceCancion);
+
+        musica.onended = function() {
+            siguienteCancion();
+        };
+
+        function toggleMusica() {
+            if (musica.paused) {
+                musica.play().then(actualizarIconoBotonMusica).catch(() => {});
+            } else {
+                musica.pause();
+                actualizarIconoBotonMusica();
+            }
+        }
+
+        function siguienteCancion() {
+            indiceCancion = (indiceCancion + 1) % playlist.length;
+            cargarCancion(indiceCancion);
+            musica.play().then(actualizarIconoBotonMusica).catch(() => {});
+        }
+
+        function cancionAnterior() {
+            indiceCancion = (indiceCancion - 1 + playlist.length) % playlist.length;
+            cargarCancion(indiceCancion);
+            musica.play().then(actualizarIconoBotonMusica).catch(() => {});
+        }
+
+        function linkWhatsapp(mensaje) {
+            return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+        }
+
+        const fotosCarrusel12 = [
+            { src: "foto1.jpg", texto: "Nuestros primeros meses ❤️" },
+            { src: "foto2.jpg", texto: "Mi cita favorita contigo ✨" },
+            { src: "foto3.jpg", texto: "8 meses amándote 💕" }
+        ];
+        let indiceCarrusel = 0;
+
+        function cambiarFotoCarrusel(direccion) {
+            indiceCarrusel = (indiceCarrusel + direccion + fotosCarrusel12.length) % fotosCarrusel12.length;
+            document.getElementById("img-carrusel").src = fotosCarrusel12[indiceCarrusel].src;
+            document.getElementById("txt-carrusel").innerText = fotosCarrusel12[indiceCarrusel].texto;
+            document.getElementById("badge-carrusel").innerText = `${indiceCarrusel + 1} / ${fotosCarrusel12.length}`;
+        }
+
+        let tableroPuzzle = [];
+        const fotoPuzzle = "foto_puzzle.jpg";
+
+        function iniciarPuzzle7x7() {
+            tableroPuzzle = Array.from({ length: 49 }, (_, i) => i);
+            let vacio = 48;
+            let ultimoMovimiento = -1;
+
+            for (let paso = 0; paso < 280; paso++) {
+                const fila = Math.floor(vacio / 7);
+                const col = vacio % 7;
+                const vecinos = [];
+                if (fila > 0) vecinos.push(vacio - 7);
+                if (fila < 6) vecinos.push(vacio + 7);
+                if (col > 0) vecinos.push(vacio - 1);
+                if (col < 6) vecinos.push(vacio + 1);
+
+                const candidatos = vecinos.filter(v => v !== ultimoMovimiento);
+                const elegido = candidatos[Math.floor(Math.random() * candidatos.length)];
+                ultimoMovimiento = vacio;
+
+                [tableroPuzzle[vacio], tableroPuzzle[elegido]] = [tableroPuzzle[elegido], tableroPuzzle[vacio]];
+                vacio = elegido;
+            }
+            renderizarPuzzle7x7();
+        }
+
+        function renderizarPuzzle7x7() {
+            const contenedor = document.getElementById("puzzle-7x7-box");
+            if (!contenedor) return;
+
+            const resuelto = tableroPuzzle.every((val, idx) => val === idx);
+            if (resuelto) {
+                contenedor.innerHTML = `
+                    <div class="polaroid" style="transform: rotate(0deg);">
+                        <img src="${fotoPuzzle}" alt="Nosotros">
+                        <span>¡Lo armaste mi amor! ❤️</span>
+                    </div>
+                    <div class="cupon">
+                        🎉 <b>¡Reto superado!</b> 🎉<br>
+                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Ya logré armar el rompecabezas de 7x7 🧩❤️')}">Avisarme que lo lograste 💌</a>
+                    </div>
+                `;
+                lanzarCelebracion("❤️");
+                return;
+            }
+
+            let html = `<div class="puzzle-grid-7x7">`;
+            for (let i = 0; i < 49; i++) {
+                const pieza = tableroPuzzle[i];
+                if (pieza === 48) {
+                    html += `<div class="pieza-vacia"></div>`;
+                } else {
+                    const origFila = Math.floor(pieza / 7);
+                    const origCol = pieza % 7;
+                    const posX = -origCol * 40;
+                    const posY = -origFila * 40;
+                    html += `<div class="pieza-puzzle" style="background-image: url('${fotoPuzzle}'); background-position: ${posX}px ${posY}px;" onclick="moverPiezaPuzzle(${i})">${pieza + 1}</div>`;
+                }
+            }
+            html += `</div><button class="btn-reiniciar-flechas" onclick="iniciarPuzzle7x7()">↻ Mezclar de nuevo</button>`;
+            contenedor.innerHTML = html;
+        }
+
+        function moverPiezaPuzzle(indice) {
+            const vacio = tableroPuzzle.indexOf(48);
+            const f1 = Math.floor(indice / 7), c1 = indice % 7;
+            const f2 = Math.floor(vacio / 7), c2 = vacio % 7;
+
+            if (Math.abs(f1 - f2) + Math.abs(c1 - c2) === 1) {
+                [tableroPuzzle[indice], tableroPuzzle[vacio]] = [tableroPuzzle[vacio], tableroPuzzle[indice]];
+                renderizarPuzzle7x7();
+            }
+        }
+
+        function iniciarFirmaContrato() {
+            const canvas = document.getElementById("canvas-firma");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            ctx.strokeStyle = "#9e1b24";
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = "round";
+
+            let dibujando = false;
+
+            function obtenerPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clienteX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clienteY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clienteX - rect.left, y: clienteY - rect.top };
+            }
+
+            canvas.onmousedown = canvas.ontouchstart = (e) => {
+                dibujando = true;
+                const pos = obtenerPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            };
+
+            canvas.onmousemove = canvas.ontouchmove = (e) => {
+                if (!dibujando) return;
+                e.preventDefault();
+                const pos = obtenerPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            };
+
+            canvas.onmouseup = canvas.ontouchend = () => {
+                dibujando = false;
+            };
+        }
+
+        function limpiarFirma() {
+            const canvas = document.getElementById("canvas-firma");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function sellarContrato() {
+            document.getElementById("zona-firma").innerHTML = `
+                <div class="cupon" style="text-align:center;">
+                    📜 <b>¡CONTRATO FIRMADO Y SELLADO!</b> ❤️<br>
+                    Válido por todo el 2027 sin derecho a cancelación. ¡Te amo!
+                </div>
+            `;
+            lanzarCelebracion("❤️");
+        }
+
+        const premiosRuleta = [
+            { corto: "Pizza 🍕", largo: "Noche de películas y pizza 🍕" },
+            { corto: "Postre 🍦", largo: "Ir por un helado o postre 🍦" },
+            { corto: "Cena 🍽️", largo: "Cena sorpresa donde tú elijas 🍽️" },
+            { corto: "Juegos 🎮", largo: "Tarde de juegos y abrazos 🎮" },
+            { corto: "Picnic 🧺", largo: "Picnic bonito juntos 🧺" },
+            { corto: "Regalo 🎁", largo: "Un regalo sorpresa extra 🎁" }
+        ];
+        let ruletaGirando = false;
+        let anguloActualRuleta = 0;
+
+        function girarRuleta() {
+            if (ruletaGirando) return;
+            ruletaGirando = true;
+
+            const disco = document.getElementById("disco-ruleta");
+            const resultadoEl = document.getElementById("resultado-ruleta");
+            resultadoEl.innerHTML = "";
+
+            const indiceGanador = Math.floor(Math.random() * premiosRuleta.length);
+            const gradosPorSector = 360 / premiosRuleta.length;
+            const giroExtra = 1800 + (360 - (indiceGanador * gradosPorSector + gradosPorSector / 2));
+            anguloActualRuleta += giroExtra;
+
+            disco.style.transform = `rotate(${anguloActualRuleta}deg)`;
+
+            setTimeout(() => {
+                ruletaGirando = false;
+                const premio = premiosRuleta[indiceGanador].largo;
+                resultadoEl.innerHTML = `
+                    <div class="cupon">
+                        🎉 <b>¡Tocó: ${premio}!</b><br>
+                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Giré la ruleta y nos tocó: ' + premio)}">Mandar plan por WhatsApp 💌</a>
+                    </div>
+                `;
+                lanzarCelebracion("✨");
+            }, 3650);
+        }
+
+        let flechasEstado = [];
+
+        function generarTableroFlechasAleatorio() {
+            const N = 10;
+            const ocupado = Array.from({ length: N }, () => Array(N).fill(false));
+            const dirs = [
+                { name: "up", dr: -1, dc: 0 },
+                { name: "down", dr: 1, dc: 0 },
+                { name: "left", dr: 0, dc: -1 },
+                { name: "right", dr: 0, dc: 1 }
+            ];
+
+            const creadas = [];
+            let idCounter = 1;
+
+            for (let intento = 0; intento < 320; intento++) {
+                const r0 = Math.floor(Math.random() * N);
+                const c0 = Math.floor(Math.random() * N);
+                if (ocupado[r0][c0]) continue;
+
+                const camino = [[r0, c0]];
+                const largoObjetivo = 3 + Math.floor(Math.random() * 4);
+                let dirActual = dirs[Math.floor(Math.random() * 4)];
+
+                for (let paso = 1; paso < largoObjetivo; paso++) {
+                    const [cr, cc] = camino[camino.length - 1];
+                    const opciones = [...dirs].sort(() => Math.random() - 0.5);
+                    if (Math.random() < 0.4) {
+                        opciones.unshift(dirActual);
+                    }
+
+                    let avanzo = false;
+                    for (const d of opciones) {
+                        const nr = cr + d.dr;
+                        const nc = cc + d.dc;
+                        if (
+                            nr >= 0 && nr < N && nc >= 0 && nc < N &&
+                            !ocupado[nr][nc] &&
+                            !camino.some(([pr, pc]) => pr === nr && pc === nc)
+                        ) {
+                            camino.push([nr, nc]);
+                            dirActual = d;
+                            avanzo = true;
+                            break;
+                        }
+                    }
+                    if (!avanzo) break;
+                }
+
+                if (camino.length < 3) continue;
+
+                const [hr, hc] = camino[camino.length - 1];
+                const [prevR, prevC] = camino[camino.length - 2];
+                const dirCabeza = dirs.find(d => d.dr === (hr - prevR) && d.dc === (hc - prevC));
+                if (!dirCabeza) continue;
+
+                let tr = hr + dirCabeza.dr;
+                let tc = hc + dirCabeza.dc;
+                let seChocaConsigoMisma = false;
+                while (tr >= 0 && tr < N && tc >= 0 && tc < N) {
+                    if (camino.some(([pr, pc]) => pr === tr && pc === tc)) {
+                        seChocaConsigoMisma = true;
+                        break;
+                    }
+                    tr += dirCabeza.dr;
+                    tc += dirCabeza.dc;
+                }
+                if (seChocaConsigoMisma) continue;
+
+                const nuevaFlecha = {
+                    id: idCounter,
+                    cells: camino,
+                    dir: dirCabeza.name,
+                    dr: dirCabeza.dr,
+                    dc: dirCabeza.dc,
+                    color: idCounter % 2 === 0 ? "#0284c7" : "#0f172a",
+                    activa: true
+                };
+
+                const temp = [...creadas, nuevaFlecha];
+                if (esResoluble(temp, N)) {
+                    camino.forEach(([pr, pc]) => ocupado[pr][pc] = true);
+                    creadas.push(nuevaFlecha);
+                    idCounter++;
+                }
+            }
+
+            return creadas;
+        }
+
+        function esResoluble(lista, N) {
+            const sim = lista.map(f => ({ ...f, activa: true }));
+            let progreso = true;
+            while (progreso) {
+                progreso = false;
+                for (const f of sim) {
+                    if (!f.activa) continue;
+                    const [hr, hc] = f.cells[f.cells.length - 1];
+                    let r = hr + f.dr;
+                    let c = hc + f.dc;
+                    let libre = true;
+                    while (r >= 0 && r < N && c >= 0 && c < N) {
+                        if (sim.some(o => o.activa && o.id !== f.id && o.cells.some(([or, oc]) => or === r && oc === c))) {
+                            libre = false;
+                            break;
+                        }
+                        r += f.dr;
+                        c += f.dc;
+                    }
+                    if (libre) {
+                        f.activa = false;
+                        progreso = true;
+                    }
+                }
+            }
+            return sim.every(f => !f.activa);
+        }
+
+        function iniciarJuegoFlechas() {
+            flechasEstado = generarTableroFlechasAleatorio();
+            renderizarTableroFlechas();
+        }
+
+        function renderizarTableroFlechas() {
+            const contenedor = document.getElementById("juego-flechas-box");
+            if (!contenedor) return;
+
+            const quedan = flechasEstado.some(f => f.activa);
+            if (!quedan) {
+                contenedor.innerHTML = `
+                    <div class="cupon" style="margin-top:0;">
+                        🎉 <b>¡Muy bien mi amorrr, te amo muchoo!</b> 🎉<br>
+                        Presúmeme que lo lograste ❤️<br>
+                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Ya resolví el nivel gigante de las flechas ❤️✨')}">Presumir que lo logré 💌</a><br>
+                        <button class="btn-reiniciar-flechas" style="margin-top:10px;" onclick="iniciarJuegoFlechas()">🎲 Jugar otro tablero aleatorio</button>
+                    </div>
+                `;
+                lanzarCelebracion("❤️");
+                return;
+            }
+
+            const paso = 34;
+            const offset = 20;
+            let svgInterno = "";
+
+            flechasEstado.forEach(f => {
+                if (!f.activa) return;
+
+                const coords = f.cells.map(([r, c]) => [c * paso + offset, r * paso + offset]);
+                const [hx, hy] = coords[coords.length - 1];
+                const tx = hx + f.dc * 9;
+                const ty = hy + f.dr * 9;
+
+                const puntos = coords.map(([x, y]) => `${x},${y}`).join(" ");
+
+                let tri = "";
+                if (f.dir === "right") tri = `${tx + 5},${ty} ${tx - 7},${ty - 7} ${tx - 7},${ty + 7}`;
+                if (f.dir === "left") tri = `${tx - 5},${ty} ${tx + 7},${ty - 7} ${tx + 7},${ty + 7}`;
+                if (f.dir === "up") tri = `${tx},${ty - 5} ${tx - 7},${ty + 7} ${tx + 7},${ty + 7}`;
+                if (f.dir === "down") tri = `${tx},${ty + 5} ${tx - 7},${ty - 7} ${tx + 7},${ty - 7}`;
+
+                svgInterno += `
+                    <g id="grupo-f-${f.id}" class="grupo-flecha" onclick="intentarSacarFlecha(${f.id})">
+                        <polyline points="${puntos}" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+                        <polyline points="${puntos}" fill="none" stroke="${f.color}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <line x1="${hx}" y1="${hy}" x2="${tx}" y2="${ty}" stroke="${f.color}" stroke-width="6.5" />
+                        <polygon points="${tri}" fill="${f.color}" />
+                    </g>
+                `;
+            });
+
+            contenedor.innerHTML = `
+                <div class="svg-flechas-contenedor">
+                    <svg viewBox="0 0 348 348" width="100%" style="max-width:345px; display:block; margin:0 auto; overflow:visible;">
+                        ${svgInterno}
+                    </svg>
+                    <button class="btn-reiniciar-flechas" onclick="iniciarJuegoFlechas()">🎲 Nuevo tablero aleatorio</button>
+                </div>
+            `;
+        }
+
+        function intentarSacarFlecha(id) {
+            const flecha = flechasEstado.find(f => f.id === id);
+            if (!flecha || !flecha.activa) return;
+
+            const [hr, hc] = flecha.cells[flecha.cells.length - 1];
+            let r = hr + flecha.dr;
+            let c = hc + flecha.dc;
+            let bloqueada = false;
+
+            while (r >= 0 && r < 10 && c >= 0 && c < 10) {
+                const hayObstaculo = flechasEstado.some(otra =>
+                    otra.activa && otra.id !== flecha.id &&
+                    otra.cells.some(([or, oc]) => or === r && oc === c)
+                );
+                if (hayObstaculo) {
+                    bloqueada = true;
+                    break;
+                }
+                r += flecha.dr;
+                c += flecha.dc;
+            }
+
+            const grupo = document.getElementById(`grupo-f-${id}`);
+            if (bloqueada) {
+                grupo.classList.remove("flecha-bloqueada");
+                void grupo.offsetWidth;
+                grupo.classList.add("flecha-bloqueada");
+                return;
+            }
+
+            grupo.style.pointerEvents = "none";
+            grupo.setAttribute("transform", `translate(${flecha.dc * 380}, ${flecha.dr * 380})`);
+            grupo.style.opacity = "0";
+
+            setTimeout(() => {
+                flecha.activa = false;
+                renderizarTableroFlechas();
+            }, 340);
+        }
+
+        const sobresRapidos = {
+            extranes: {
+                titulo: "Cuando me extrañes 🥺❤️",
+                carta: "Cierra los ojos un segundito y acuérdate de nuestro último abrazo. Yo también estoy pensando en ti ahorita mismo y contando las horas para volver a verte. Te amo con todo mi corazón.",
+                extra: ""
+            },
+            triste: {
+                titulo: "Si tuviste un mal día 🫂",
+                carta: "Respira hondo, mi amor. Eres la mujer más fuerte y capaz que conozco, y pase lo que pase yo siempre voy a estar aquí para apoyarte y abrazarte hasta que se te pase.",
+                extra: ""
+            },
+            sonreir: {
+                titulo: "Para sacarte una sonrisa ✨",
+                carta: "Solo quería recordarte que tienes la sonrisa más bonita del mundo, unos ojazos increíbles y que eres mi persona favorita en todo el universo.",
+                extra: ""
+            },
+            enojar: {
+                titulo: "Si te hice enojar 💐🥺",
+                carta: "Perdóname si fui un tonto y te hice pasar un mal rato, mi amor. Nunca quiero verte enojada ni triste. Te amo más que a nada y siempre quiero arreglar las cosas contigo.",
+                extra: ""
+            }
+        };
+
+        function abrirSobreRapido(tipo) {
+            clearInterval(intervaloMaquina);
+            const info = sobresRapidos[tipo];
+            document.getElementById("titulo-dia").innerText = info.titulo;
+            document.getElementById("texto-carta").innerText = info.carta;
+            document.getElementById("extra-regalo").innerHTML = info.extra;
+            document.getElementById("modal").style.display = "flex";
+        }
+
+        const iconosBase = ["🎄", "❄️", "🎁", "❤️", "✨"];
+
+        const regalos = {
+            1: {
+                titulo: "1 de Diciembre 🎄",
+                carta: "Hola mi amorrrr, hoy empieza diciembreee, tu mess!!, te hice este calendario de adviento para ti con varias cositas y sorpresas que desbloquearas día con día, te amo muchísmooooo.",
+                extra: `
+                    <div class="polaroid">
+                        <img src="foto1.jpg" alt="Nosotros">
+                        <span>Nosotros ❤️</span>
+                    </div>
+                `
+            },
+            2: {
+                titulo: "2 de Diciembre ❄️",
+                carta: "Hoy hace frío, así que este mensaje vale por un abrazo gigante en cuanto nos veamos.",
+                extra: ""
+            },
+            5: {
+                titulo: "5 de Diciembre 🧩",
+                carta: "Arma este rompecabezas de 7x7 deslizando las piezas para descubrir la foto:",
+                iniciarPuzzle: true,
+                extra: `<div id="puzzle-7x7-box"></div>`
+            },
+            9: {
+                titulo: "🎂 ¡FELIZ CUMPLEAÑOS GRETA! 🎂",
+                carta: "Hoy cumple años la mujer más increíble, hermosa y especial de mi vida. Gracias por existir y dejarme celebrar a tu lado. Grabé esto especialmente para ti:",
+                maquinaEscribir: true,
+                extra: `
+                    <video class="video-regalo" controls>
+                        <source src="video_cumple.mp4" type="video/mp4">
+                    </video>
+                `
+            },
+            12: {
+                titulo: "12 de Diciembre ❤️",
+                carta: "¡Felices 8 meses mi amor! Aquí tienes algunos de mis recuerdos favoritos contigo:",
+                extra: `
+                    <div class="carrusel-grande">
+                        <button class="btn-carrusel izq" onclick="cambiarFotoCarrusel(-1)">❮</button>
+                        <img id="img-carrusel" src="${fotosCarrusel12[0].src}" alt="Recuerdo">
+                        <button class="btn-carrusel der" onclick="cambiarFotoCarrusel(1)">❯</button>
+                        <div class="carrusel-pie">
+                            <span id="txt-carrusel">${fotosCarrusel12[0].texto}</span>
+                            <div class="carrusel-contador-badge" id="badge-carrusel">1 / ${fotosCarrusel12.length}</div>
+                        </div>
+                    </div>
+                `
+            },
+            15: {
+                titulo: "15 de Diciembre ☕",
+                carta: "Hoy toca un mini reto para ganarte un detallito:",
+                extra: `
+                    <div class="caja-quiz" id="quiz-contenedor">
+                        <p><b>Pregunta:</b> ¿Qué es lo que más amo de ti?</p>
+                        <button class="opcion-quiz" onclick="responderQuiz(1)">Tu sonrisa y tu forma de ser ❤️</button>
+                        <button class="opcion-quiz" onclick="responderQuiz(2)">Tus ojazos hermosos ✨</button>
+                        <button class="opcion-quiz" onclick="responderQuiz(3)">¡Absolutamente todo de ti! 💖</button>
+                        <div id="aviso-quiz-box"></div>
+                    </div>
+                `
+            },
+            18: {
+                titulo: "18 de Diciembre 🎡",
+                carta: "Gira la ruleta para decidir nuestra próxima cita juntos:",
+                extra: `
+                    <div class="ruleta-caja">
+                        <div class="ruleta-puntero">▼</div>
+                        <div class="ruleta-disco" id="disco-ruleta">
+                            <div class="ruleta-etiqueta" style="transform: rotate(-60deg);">Pizza 🍕</div>
+                            <div class="ruleta-etiqueta" style="transform: rotate(0deg);">Postre 🍦</div>
+                            <div class="ruleta-etiqueta" style="transform: rotate(60deg);">Cena 🍽️</div>
+                            <div class="ruleta-etiqueta" style="transform: rotate(120deg);">Juegos 🎮</div>
+                            <div class="ruleta-etiqueta" style="transform: rotate(180deg);">Picnic 🧺</div>
+                            <div class="ruleta-etiqueta" style="transform: rotate(240deg);">Regalo 🎁</div>
+                            <div class="ruleta-centro">❤️</div>
+                        </div>
+                        <button class="btn-girar" onclick="girarRuleta()">Girar Ruleta ✨</button>
+                        <div id="resultado-ruleta" style="width: 100%;"></div>
+                    </div>
+                `
+            },
+            20: {
+                titulo: "20 de Diciembre 🌙",
+                carta: "Así se veía exactamente la luna la noche en que empezó nuestra historia:",
+                extra: `
+                    <div class="mapa-luna-caja">
+                        <img src="luna.jpg" alt="Nuestra Luna">
+                        <div class="mapa-luna-titulo">La luna de nuestra noche 🌙</div>
+                        <div class="mapa-luna-sub">12 de Abril de 2026 • Donde empezó todo</div>
+                    </div>
+                `
+            },
+            22: {
+                titulo: "22 de Diciembre 📜",
+                carta: "Antes de que acabe el año, necesito que firmes este documento oficial:",
+                iniciarFirma: true,
+                extra: `
+                    <div class="contrato-hoja">
+                        <h3>Contrato Oficial de Amor</h3>
+                        <ul>
+                            <li>Acepto recibir muchos besos, abrazos y apapachos durante todo el 2027.</li>
+                            <li>Me comprometo a seguir siendo la novia más hermosa del universo.</li>
+                            <li>Acepto tener muchas citas bonitas juntos el próximo año.</li>
+                        </ul>
+                        <div id="zona-firma" style="text-align:center;">
+                            <small>Firma con tu dedo aquí abajo:</small>
+                            <canvas id="canvas-firma" width="260" height="100"></canvas>
+                            <button class="btn-reiniciar-flechas" onclick="limpiarFirma()">Borrar firma</button>
+                            <button class="btn-girar" style="padding:8px 18px; font-size:14px; margin-left:6px;" onclick="sellarContrato()">Aceptar y Firmar ❤️</button>
+                        </div>
+                    </div>
+                `
+            },
+            24: {
+                titulo: "24 de Diciembre 🎅",
+                carta: "Feliz Navidad mi vida. Resuelve este nivel gigante sacando todas las flechas sin que choquen para abrir tu sorpresa final:",
+                iniciarFlechas: true,
+                extra: `<div id="juego-flechas-box"></div>`
+            }
+        };
+
+        function responderQuiz(opcion) {
+            const contenedor = document.getElementById("quiz-contenedor");
+            const avisoBox = document.getElementById("aviso-quiz-box");
+
+            if (opcion === 1) {
+                avisoBox.innerHTML = `<div class="aviso-quiz">Mmm sí me encanta tu sonrisa y tu forma de ser, ¡pero te quedaste corta! Intenta otra vez 🥺❤️</div>`;
+            } else if (opcion === 2) {
+                avisoBox.innerHTML = `<div class="aviso-quiz">Obvio amo tus ojazos hermosos, ¡pero tampoco es solo eso! Vuelve a intentar ✨👀</div>`;
+            } else if (opcion === 3) {
+                contenedor.innerHTML = `
+                    <div class="cupon" style="margin-top:0;">
+                        🎉 <b>¡ESO SÍ QUE SÍ!</b> 🎉<br>
+                        Te ganaste un vale por un cafecito cuando nos podamos ver.<br>
+                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Gané el cuestionario y vengo a canjear mi cafecito ☕❤️')}">Canjear cafecito por WhatsApp 💌</a>
+                    </div>
+                `;
+                lanzarCelebracion("❤️");
+            }
+        }
+
+        function escribirTextoMaquina(elemento, texto, velocidad) {
+            clearInterval(intervaloMaquina);
+            elemento.innerText = "";
+            let i = 0;
+            intervaloMaquina = setInterval(() => {
+                if (i < texto.length) {
+                    elemento.innerText += texto.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(intervaloMaquina);
+                }
+            }, velocidad);
+        }
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const meta12Dic = new Date(2026, 11, 12, 0, 0, 0);
+            const inicioRelacion = new Date(2026, 3, 12, 0, 0, 0);
+
+            const tituloEl = document.getElementById("titulo-contador");
+            const relojEl = document.getElementById("reloj-contador");
+
+            if (ahora < meta12Dic) {
+                const diferencia = meta12Dic - ahora;
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+                const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+                const segundos = Math.floor((diferencia / 1000) % 60);
+
+                tituloEl.innerText = "Felices 8 meses en..!!";
+                relojEl.innerText = `${dias} días, ${horas} hrs, ${minutos} min y ${segundos} seg`;
+            } else {
+                const diferencia = ahora - inicioRelacion;
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+                const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+                const segundos = Math.floor((diferencia / 1000) % 60);
+
+                tituloEl.innerText = "Tiempo amándote sin parar ❤️";
+                relojEl.innerText = `${dias} días, ${horas} hrs, ${minutos} min y ${segundos} seg`;
+            }
+
+            const sigEl = document.getElementById("countdown-siguiente");
+            if (ahora.getMonth() === 11 && ahora.getDate() >= 24) {
+                sigEl.innerText = "¡Todos abiertos! 🎄";
+            } else {
+                const manana = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 1, 0, 0, 0);
+                const diffSig = manana - ahora;
+                const h = String(Math.floor(diffSig / (1000 * 60 * 60))).padStart(2, "0");
+                const m = String(Math.floor((diffSig / (1000 * 60)) % 60)).padStart(2, "0");
+                const s = String(Math.floor((diffSig / 1000) % 60)).padStart(2, "0");
+                sigEl.innerText = `${h}h ${m}m ${s}s`;
+            }
+        }
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        function crearExplosionRegalo() {
+            const emojis = ["❤️", "✨", "🎄", "💖"];
+            for (let i = 0; i < 16; i++) {
+                const particula = document.createElement("div");
+                particula.classList.add("particula-explosion");
+                particula.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                particula.style.left = "50%";
+                particula.style.top = "48%";
+                document.body.appendChild(particula);
+
+                const angulo = Math.random() * Math.PI * 2;
+                const distancia = Math.random() * 140 + 60;
+                const destinoX = Math.cos(angulo) * distancia;
+                const destinoY = Math.sin(angulo) * distancia - 30;
+                const rotacion = Math.random() * 180 - 90;
+
+                setTimeout(() => {
+                    particula.style.transform = `translate(${destinoX}px, ${destinoY}px) rotate(${rotacion}deg) scale(1)`;
+                    particula.style.opacity = "0";
+                }, 20);
+
+                setTimeout(() => particula.remove(), 1150);
+            }
+        }
+
+        function abrirRegalo() {
+            if (regaloAbierto) return;
+            regaloAbierto = true;
+
+            const caja = document.getElementById("caja-regalo");
+            const pantallaRegalo = document.getElementById("pantalla-regalo");
+            const contenidoPrincipal = document.getElementById("contenido-principal");
+            const textoIntro = document.getElementById("texto-intro");
+            const instruccion = document.getElementById("instruccion-moño");
+
+            musica.volume = 0.35;
+            musica.play().then(actualizarIconoBotonMusica).catch(() => {});
+
+            instruccion.style.opacity = "0";
+            caja.classList.add("temblor");
+
+            setTimeout(() => {
+                caja.classList.remove("temblor");
+                caja.classList.add("desatar-moño");
+            }, 400);
+
+            setTimeout(() => {
+                caja.classList.add("abrir-caja");
+                textoIntro.style.opacity = "0";
+                textoIntro.style.transform = "translateY(-20px)";
+                crearExplosionRegalo();
+            }, 950);
+
+            setTimeout(() => {
+                pantallaRegalo.style.opacity = "0";
+                pantallaRegalo.style.visibility = "hidden";
+                contenidoPrincipal.style.display = "block";
+                
+                setTimeout(() => {
+                    contenidoPrincipal.style.opacity = "1";
+                }, 50);
+            }, 1700);
+        }
+
+        const grid = document.getElementById("grid-calendario");
+        const hoy = new Date();
+        const mesActual = hoy.getMonth();
+        const diaActual = hoy.getDate();
+
+        function obtenerIconoDia(dia) {
+            if (dia === 9) return "🎂";
+            if (dia === 12) return "❤️";
+            if (dia === 24) return "🎅";
+            return iconosBase[(dia - 1) % iconosBase.length];
+        }
+
+        for (let dia = 1; dia <= 24; dia++) {
+            const caja = document.createElement("div");
+            caja.classList.add("dia");
+
+            if (dia === 9) caja.classList.add("cumple");
+            if (dia === 12) caja.classList.add("aniversario");
+            if (dia === 24) caja.classList.add("navidad");
+
+            const desbloqueado = MODO_PRUEBA || (mesActual === 11 && diaActual >= dia);
+
+            if (!desbloqueado) {
+                caja.classList.add("bloqueado");
+            }
+
+            caja.innerHTML = `
+                <span class="numero-dia">${dia}</span>
+                <span class="icono-dia">${desbloqueado ? obtenerIconoDia(dia) : "🔒"}</span>
+            `;
+
+            caja.onclick = function() {
+                if (!desbloqueado) {
+                    alert("¡Aún no es " + dia + " de diciembre! Se paciente mi amorcito jajaj");
+                    return;
+                }
+                abrirDia(dia);
+            };
+
+            grid.appendChild(caja);
+        }
+
+        function abrirDia(dia) {
+            clearInterval(intervaloMaquina);
+            if (dia === 9 || dia === 12 || dia === 24) {
+                lanzarCelebracion(dia === 9 ? "🎂" : "❤️");
+            }
+
+            const datos = regalos[dia] || {
+                titulo: dia + " de Diciembre " + obtenerIconoDia(dia),
+                carta: "¡Te amo mucho Greta! Pronto escribiré tu carta de hoy ❤️",
+                extra: ""
+            };
+
+            document.getElementById("titulo-dia").innerText = datos.titulo;
+            const textoEl = document.getElementById("texto-carta");
+
+            if (datos.maquinaEscribir) {
+                escribirTextoMaquina(textoEl, datos.carta, 45);
+            } else {
+                textoEl.innerText = datos.carta;
+            }
+
+            document.getElementById("extra-regalo").innerHTML = datos.extra;
+            document.getElementById("modal").style.display = "flex";
+
+            if (datos.iniciarFlechas) iniciarJuegoFlechas();
+            if (datos.iniciarPuzzle) iniciarPuzzle7x7();
+            if (datos.iniciarFirma) iniciarFirmaContrato();
+
+            const video = document.querySelector(".video-regalo");
+            if (video) {
+                video.onplay = () => {
+                    musica.pause();
+                    actualizarIconoBotonMusica();
+                };
+            }
+        }
+
+        function cerrarModal() {
+            clearInterval(intervaloMaquina);
+            const video = document.querySelector(".video-regalo");
+            if (video) video.pause();
+            document.getElementById("modal").style.display = "none";
+        }
+
+        function crearNieve() {
+            const copo = document.createElement("div");
+            copo.classList.add("copo");
+            copo.innerText = "❄";
+            copo.style.left = Math.random() * 100 + "vw";
+            copo.style.fontSize = (Math.random() * 14 + 10) + "px";
+            copo.style.opacity = Math.random() * 0.7 + 0.3;
+            copo.style.animationDuration = (Math.random() * 5 + 5) + "s";
+            document.body.appendChild(copo);
+
+            setTimeout(() => copo.remove(), 10000);
+        }
+        setInterval(crearNieve, 300);
+
+        function lanzarCelebracion(emoji) {
+            const cortina = document.getElementById("cortina-especial");
+            for (let i = 0; i < 30; i++) {
+                const item = document.createElement("div");
+                item.innerText = emoji;
+                item.style.position = "fixed";
+                item.style.left = Math.random() * 100 + "vw";
+                item.style.top = "-40px";
+                item.style.fontSize = (Math.random() * 20 + 20) + "px";
+                item.style.transition = "transform 3s linear, opacity 3s";
+                cortina.appendChild(item);
+
+                setTimeout(() => {
+                    item.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
+                    item.style.opacity = "0";
+                }, 50);
+            }
+            setTimeout(() => cortina.innerHTML = "", 3200);
+        }
+    </script>
+</body>
+</html>
