@@ -650,19 +650,15 @@
             background-size: 280px 280px;
             border-radius: 3px;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            color: rgba(158, 27, 36, 0.45);
-            font-weight: bold;
+            box-sizing: border-box;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .pieza-vacia {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 253, 247, 0.25);
-            border-radius: 3px;
+        .pieza-seleccionada {
+            outline: 2.5px solid var(--dorado);
+            transform: scale(1.1);
+            z-index: 5;
+            box-shadow: 0 0 12px rgba(255, 209, 102, 0.95);
         }
 
         .mapa-luna-caja {
@@ -1196,10 +1192,10 @@
         <div class="seccion-emergencia">
             <h2>Ábrelo cuando... 💌</h2>
             <div class="grid-sobres">
-                <button class="sobre-rapido" onclick="abrirSobreRapido('extranes')">...me extrañes</button>
-                <button class="sobre-rapido" onclick="abrirSobreRapido('triste')">...tengas un mal día</button>
-                <button class="sobre-rapido" onclick="abrirSobreRapido('sonreir')">...quieras sonreír</button>
-                <button class="sobre-rapido" onclick="abrirSobreRapido('enojar')">...te haya hecho enojar</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('extranes')">...me extrañes 🥺</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('triste')">...tengas un mal día 🫂</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('sonreir')">...quieras sonreír ✨</button>
+                <button class="sobre-rapido" onclick="abrirSobreRapido('enojar')">...te haya hecho enojar 💐</button>
             </div>
         </div>
     </div>
@@ -1215,7 +1211,7 @@
 
     <script>
         const MODO_PRUEBA = true;
-        const TELEFONO_WHATSAPP = "5210000000000";
+        const TELEFONO_WHATSAPP = "5562305032";
         let regaloAbierto = false;
         let intervaloMaquina = null;
 
@@ -1291,29 +1287,22 @@
         }
 
         let tableroPuzzle = [];
+        let piezaSeleccionada = null;
         const fotoPuzzle = "foto_puzzle.jpg";
 
         function iniciarPuzzle7x7() {
+            piezaSeleccionada = null;
             tableroPuzzle = Array.from({ length: 49 }, (_, i) => i);
-            let vacio = 48;
-            let ultimoMovimiento = -1;
 
-            for (let paso = 0; paso < 280; paso++) {
-                const fila = Math.floor(vacio / 7);
-                const col = vacio % 7;
-                const vecinos = [];
-                if (fila > 0) vecinos.push(vacio - 7);
-                if (fila < 6) vecinos.push(vacio + 7);
-                if (col > 0) vecinos.push(vacio - 1);
-                if (col < 6) vecinos.push(vacio + 1);
-
-                const candidatos = vecinos.filter(v => v !== ultimoMovimiento);
-                const elegido = candidatos[Math.floor(Math.random() * candidatos.length)];
-                ultimoMovimiento = vacio;
-
-                [tableroPuzzle[vacio], tableroPuzzle[elegido]] = [tableroPuzzle[elegido], tableroPuzzle[vacio]];
-                vacio = elegido;
+            for (let i = tableroPuzzle.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tableroPuzzle[i], tableroPuzzle[j]] = [tableroPuzzle[j], tableroPuzzle[i]];
             }
+
+            if (tableroPuzzle.every((val, idx) => val === idx)) {
+                [tableroPuzzle[0], tableroPuzzle[1]] = [tableroPuzzle[1], tableroPuzzle[0]];
+            }
+
             renderizarPuzzle7x7();
         }
 
@@ -1340,27 +1329,27 @@
             let html = `<div class="puzzle-grid-7x7">`;
             for (let i = 0; i < 49; i++) {
                 const pieza = tableroPuzzle[i];
-                if (pieza === 48) {
-                    html += `<div class="pieza-vacia"></div>`;
-                } else {
-                    const origFila = Math.floor(pieza / 7);
-                    const origCol = pieza % 7;
-                    const posX = -origCol * 40;
-                    const posY = -origFila * 40;
-                    html += `<div class="pieza-puzzle" style="background-image: url('${fotoPuzzle}'); background-position: ${posX}px ${posY}px;" onclick="moverPiezaPuzzle(${i})">${pieza + 1}</div>`;
-                }
+                const origFila = Math.floor(pieza / 7);
+                const origCol = pieza % 7;
+                const posX = -origCol * 40;
+                const posY = -origFila * 40;
+                const claseSel = piezaSeleccionada === i ? " pieza-seleccionada" : "";
+                html += `<div class="pieza-puzzle${claseSel}" style="background-image: url('${fotoPuzzle}'); background-position: ${posX}px ${posY}px;" onclick="tocarPiezaPuzzle(${i})"></div>`;
             }
             html += `</div><button class="btn-reiniciar-flechas" onclick="iniciarPuzzle7x7()">↻ Mezclar de nuevo</button>`;
             contenedor.innerHTML = html;
         }
 
-        function moverPiezaPuzzle(indice) {
-            const vacio = tableroPuzzle.indexOf(48);
-            const f1 = Math.floor(indice / 7), c1 = indice % 7;
-            const f2 = Math.floor(vacio / 7), c2 = vacio % 7;
-
-            if (Math.abs(f1 - f2) + Math.abs(c1 - c2) === 1) {
-                [tableroPuzzle[indice], tableroPuzzle[vacio]] = [tableroPuzzle[vacio], tableroPuzzle[indice]];
+        function tocarPiezaPuzzle(indice) {
+            if (piezaSeleccionada === null) {
+                piezaSeleccionada = indice;
+                renderizarPuzzle7x7();
+            } else if (piezaSeleccionada === indice) {
+                piezaSeleccionada = null;
+                renderizarPuzzle7x7();
+            } else {
+                [tableroPuzzle[piezaSeleccionada], tableroPuzzle[indice]] = [tableroPuzzle[indice], tableroPuzzle[piezaSeleccionada]];
+                piezaSeleccionada = null;
                 renderizarPuzzle7x7();
             }
         }
@@ -1681,23 +1670,23 @@
 
         const sobresRapidos = {
             extranes: {
-                titulo: "Cuando nos extrañemos",
-                carta: "Mi niña hermosa, yo igual te extraño mucho, mandame un mensajito y hablamos, no sabes lo mucho que espero ya verte de nuevo!.",
+                titulo: "Cuando me extrañes 🥺❤️",
+                carta: "Cierra los ojos un segundito y acuérdate de nuestro último abrazo. Yo también estoy pensando en ti ahorita mismo y contando las horas para volver a verte. Te amo con todo mi corazón.",
                 extra: ""
             },
             triste: {
-                titulo: "Si tuviste un mal día",
-                carta: "Mi amorcito tu eres la mujer más fuerte y capaz que conozco, y pase lo que pase yo siempre voy a estar aquí para apoyarte en todo, recuerda que te amo muchoo.",
+                titulo: "Si tuviste un mal día 🫂",
+                carta: "Respira hondo, mi amor. Eres la mujer más fuerte y capaz que conozco, y pase lo que pase yo siempre voy a estar aquí para apoyarte y abrazarte hasta que se te pase.",
                 extra: ""
             },
             sonreir: {
-                titulo: "Para sacarte una sonrisaa",
-                carta: "Mi amorr, te quería recordar lo linda que eres, tienes la sonrisa más bonita del mundo, unos ojazos increíbles y sobretodo que eres mi persona favorita en todo el universo.",
+                titulo: "Para sacarte una sonrisa ✨",
+                carta: "Solo quería recordarte que tienes la sonrisa más bonita del mundo, unos ojazos increíbles y que eres mi persona favorita en todo el universo.",
                 extra: ""
             },
             enojar: {
-                titulo: "Si te hice enojar",
-                carta: "Perdóname mi amorcito si fui un peasant y te hice enojar. Nunca quiero verte enojada ni triste, de verdad una disculpa mi niña. Te amo más que a nada y siempre quiero arreglar las cosas contigo.",
+                titulo: "Si te hice enojar 💐🥺",
+                carta: "Perdóname si fui un tonto y te hice pasar un mal rato, mi amor. Nunca quiero verte enojada ni triste. Te amo más que a nada y siempre quiero arreglar las cosas contigo.",
                 extra: ""
             }
         };
@@ -1716,7 +1705,7 @@
         const regalos = {
             1: {
                 titulo: "1 de Diciembre 🎄",
-                carta: "Hola mi amorrrr, hoy empieza diciembreee, tu mess!!, te hice este calendario de adviento para ti con varias cositas y sorpresas que desbloquearas día con día, te amo muchísmooooo.",
+                carta: "Empieza diciembre y solo quería recordarte que mi época favorita del año es mucho más bonita desde que estás conmigo. Te amo muchísimo.",
                 extra: `
                     <div class="polaroid">
                         <img src="foto1.jpg" alt="Nosotros">
@@ -1731,7 +1720,7 @@
             },
             5: {
                 titulo: "5 de Diciembre 🧩",
-                carta: "Arma este rompecabezas de 7x7 deslizando las piezas para descubrir la foto:",
+                carta: "Arma este rompecabezas de 7x7 tocando dos piezas para intercambiarlas y descubrir la foto:",
                 iniciarPuzzle: true,
                 extra: `<div id="puzzle-7x7-box"></div>`
             },
@@ -2007,7 +1996,7 @@
 
             caja.onclick = function() {
                 if (!desbloqueado) {
-                    alert("¡Aún no es " + dia + " de diciembre! Se paciente mi amorcito jajaj");
+                    alert("¡Aún no es " + dia + " de diciembre! No hagas trampa curiosa ❤️");
                     return;
                 }
                 abrirDia(dia);
