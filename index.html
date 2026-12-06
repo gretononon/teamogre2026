@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para mi niña ❤️</title>
+    <title>Un regalo para Greta 🎁❤️</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Georgia&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -628,15 +628,15 @@
             box-shadow: 0 8px 20px rgba(158, 27, 36, 0.5);
         }
 
-        .puzzle-grid-5x5 {
+        .puzzle-grid-7x7 {
             display: grid;
-            grid-template-columns: repeat(5, 54px);
-            grid-template-rows: repeat(5, 54px);
-            gap: 3px;
+            grid-template-columns: repeat(7, 40px);
+            grid-template-rows: repeat(7, 40px);
+            gap: 2px;
             justify-content: center;
             margin: 15px auto;
             background: var(--rojo-navidad);
-            padding: 7px;
+            padding: 6px;
             border-radius: 14px;
             border: 3px solid var(--dorado);
             width: fit-content;
@@ -644,21 +644,25 @@
         }
 
         .pieza-puzzle {
-            width: 54px;
-            height: 54px;
+            width: 40px;
+            height: 40px;
             background-color: #ffe5ec;
-            background-size: 270px 270px;
-            border-radius: 4px;
+            background-size: 280px 280px;
+            border-radius: 3px;
             cursor: pointer;
-            box-sizing: border-box;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: rgba(158, 27, 36, 0.45);
+            font-weight: bold;
         }
 
-        .pieza-seleccionada {
-            outline: 3px solid var(--dorado);
-            transform: scale(1.08);
-            z-index: 5;
-            box-shadow: 0 0 14px rgba(255, 209, 102, 0.95);
+        .pieza-vacia {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 253, 247, 0.25);
+            border-radius: 3px;
         }
 
         .mapa-luna-caja {
@@ -1287,27 +1291,34 @@
         }
 
         let tableroPuzzle = [];
-        let piezaSeleccionada = null;
         const fotoPuzzle = "foto_puzzle.jpg";
 
-        function iniciarPuzzle5x5() {
-            piezaSeleccionada = null;
-            tableroPuzzle = Array.from({ length: 25 }, (_, i) => i);
+        function iniciarPuzzle7x7() {
+            tableroPuzzle = Array.from({ length: 49 }, (_, i) => i);
+            let vacio = 48;
+            let ultimoMovimiento = -1;
 
-            for (let i = tableroPuzzle.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [tableroPuzzle[i], tableroPuzzle[j]] = [tableroPuzzle[j], tableroPuzzle[i]];
+            for (let paso = 0; paso < 280; paso++) {
+                const fila = Math.floor(vacio / 7);
+                const col = vacio % 7;
+                const vecinos = [];
+                if (fila > 0) vecinos.push(vacio - 7);
+                if (fila < 6) vecinos.push(vacio + 7);
+                if (col > 0) vecinos.push(vacio - 1);
+                if (col < 6) vecinos.push(vacio + 1);
+
+                const candidatos = vecinos.filter(v => v !== ultimoMovimiento);
+                const elegido = candidatos[Math.floor(Math.random() * candidatos.length)];
+                ultimoMovimiento = vacio;
+
+                [tableroPuzzle[vacio], tableroPuzzle[elegido]] = [tableroPuzzle[elegido], tableroPuzzle[vacio]];
+                vacio = elegido;
             }
-
-            if (tableroPuzzle.every((val, idx) => val === idx)) {
-                [tableroPuzzle[0], tableroPuzzle[1]] = [tableroPuzzle[1], tableroPuzzle[0]];
-            }
-
-            renderizarPuzzle5x5();
+            renderizarPuzzle7x7();
         }
 
-        function renderizarPuzzle5x5() {
-            const contenedor = document.getElementById("puzzle-5x5-box");
+        function renderizarPuzzle7x7() {
+            const contenedor = document.getElementById("puzzle-7x7-box");
             if (!contenedor) return;
 
             const resuelto = tableroPuzzle.every((val, idx) => val === idx);
@@ -1319,38 +1330,38 @@
                     </div>
                     <div class="cupon">
                         🎉 <b>¡Reto superado!</b> 🎉<br>
-                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Ya logré armar el rompecabezas de 5x5 🧩❤️')}">Avisarme que lo lograste 💌</a>
+                        <a class="btn-canjear" target="_blank" href="${linkWhatsapp('¡Amor! Ya logré armar el rompecabezas de 7x7 🧩❤️')}">Avisarme que lo lograste 💌</a>
                     </div>
                 `;
                 lanzarCelebracion("❤️");
                 return;
             }
 
-            let html = `<div class="puzzle-grid-5x5">`;
-            for (let i = 0; i < 25; i++) {
+            let html = `<div class="puzzle-grid-7x7">`;
+            for (let i = 0; i < 49; i++) {
                 const pieza = tableroPuzzle[i];
-                const origFila = Math.floor(pieza / 5);
-                const origCol = pieza % 5;
-                const posX = -origCol * 54;
-                const posY = -origFila * 54;
-                const claseSel = piezaSeleccionada === i ? " pieza-seleccionada" : "";
-                html += `<div class="pieza-puzzle${claseSel}" style="background-image: url('${fotoPuzzle}'); background-position: ${posX}px ${posY}px;" onclick="tocarPiezaPuzzle(${i})"></div>`;
+                if (pieza === 48) {
+                    html += `<div class="pieza-vacia"></div>`;
+                } else {
+                    const origFila = Math.floor(pieza / 7);
+                    const origCol = pieza % 7;
+                    const posX = -origCol * 40;
+                    const posY = -origFila * 40;
+                    html += `<div class="pieza-puzzle" style="background-image: url('${fotoPuzzle}'); background-position: ${posX}px ${posY}px;" onclick="moverPiezaPuzzle(${i})">${pieza + 1}</div>`;
+                }
             }
-            html += `</div><button class="btn-reiniciar-flechas" onclick="iniciarPuzzle5x5()">↻ Mezclar de nuevo</button>`;
+            html += `</div><button class="btn-reiniciar-flechas" onclick="iniciarPuzzle7x7()">↻ Mezclar de nuevo</button>`;
             contenedor.innerHTML = html;
         }
 
-        function tocarPiezaPuzzle(indice) {
-            if (piezaSeleccionada === null) {
-                piezaSeleccionada = indice;
-                renderizarPuzzle5x5();
-            } else if (piezaSeleccionada === indice) {
-                piezaSeleccionada = null;
-                renderizarPuzzle5x5();
-            } else {
-                [tableroPuzzle[piezaSeleccionada], tableroPuzzle[indice]] = [tableroPuzzle[indice], tableroPuzzle[piezaSeleccionada]];
-                piezaSeleccionada = null;
-                renderizarPuzzle5x5();
+        function moverPiezaPuzzle(indice) {
+            const vacio = tableroPuzzle.indexOf(48);
+            const f1 = Math.floor(indice / 7), c1 = indice % 7;
+            const f2 = Math.floor(vacio / 7), c2 = vacio % 7;
+
+            if (Math.abs(f1 - f2) + Math.abs(c1 - c2) === 1) {
+                [tableroPuzzle[indice], tableroPuzzle[vacio]] = [tableroPuzzle[vacio], tableroPuzzle[indice]];
+                renderizarPuzzle7x7();
             }
         }
 
@@ -1715,14 +1726,29 @@
             },
             2: {
                 titulo: "2 de Diciembre ❄️",
-                carta: "Yayyy, si te acordaste, hoy es el día 2 mi amor, se va a ir poniendo mejorcito, te amo muchísimo mi niña que tengas un excelente día, te quiero muchoooooooo",
+                carta: "Hoy hace frío, así que este mensaje vale por un abrazo gigante en cuanto nos veamos.",
+                extra: ""
+            },
+            3: {
+                titulo: "3 de Diciembre 🎁",
+                carta: "Holaa mi amor, ya van 3 días te quiero mucho, te mando un abrazoo",
+                extra: ""
+            },
+            4: {
+                titulo: "4 de Diciembre ✨",
+                carta: "Holaaa día 4 mi amor, ya mañana viene algo diferentee!!, te amo muchoo",
                 extra: ""
             },
             5: {
                 titulo: "5 de Diciembre 🧩",
-                carta: "Arma este rompecabezas de 5x5 tocando dos piezas para intercambiarlas y descubrir la foto:",
+                carta: "Arma este rompecabezas de 7x7 deslizando las piezas para descubrir la foto:",
                 iniciarPuzzle: true,
-                extra: `<div id="puzzle-5x5-box"></div>`
+                extra: `<div id="puzzle-7x7-box"></div>`
+            },
+            6: {
+                titulo: "6 de Diciembre ❤️",
+                carta: "Si lo lograste???, muy bien mi amorrr, te amo muchisiiiiimooo, ojalá nos veamos pronto, te extraño",
+                extra: ""
             },
             9: {
                 titulo: "🎂 ¡FELIZ CUMPLEAÑOS GRETA! 🎂",
@@ -2013,7 +2039,7 @@
 
             const datos = regalos[dia] || {
                 titulo: dia + " de Diciembre " + obtenerIconoDia(dia),
-                carta: "HOLAAAAAA buenos días gre, te amo muchisisisismo, ya el día 3! te mando un abrazo muy fuerte mi amor, besoss",
+                carta: "¡Te amo mucho Greta! Pronto escribiré tu carta de hoy ❤️",
                 extra: ""
             };
 
@@ -2030,7 +2056,7 @@
             document.getElementById("modal").style.display = "flex";
 
             if (datos.iniciarFlechas) iniciarJuegoFlechas();
-            if (datos.iniciarPuzzle) iniciarPuzzle5x5();
+            if (datos.iniciarPuzzle) iniciarPuzzle7x7();
             if (datos.iniciarFirma) iniciarFirmaContrato();
 
             const video = document.querySelector(".video-regalo");
